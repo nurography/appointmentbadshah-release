@@ -1,0 +1,6 @@
+admin-local/
+worker-api/
+test_webfile/
+dist/
+*.log
+.env

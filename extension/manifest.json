@@ -1,0 +1,60 @@
+﻿{
+    "manifest_version":  3,
+    "name":  "Appointment Badshah",
+    "short_name":  "ApptBadshah",
+    "version":  "26.0.2",
+    "description":  "Fast local Webfile validator, 18-step booking tracker, timer, and paced booking assistant.",
+    "permissions":  [
+                        "storage",
+                        "unlimitedStorage",
+                        "sidePanel",
+                        "offscreen",
+                        "notifications",
+                        "alarms",
+                        "tabs",
+                        "cookies"
+                    ],
+    "host_permissions":  [
+                             "https://*.workers.dev/*",
+                             "https://appointmentivacbd.vercel.app/*",
+                             "https://appointment.ivacbd.com/*"
+                         ],
+    "content_scripts":  [
+                            {
+                                "matches":  [
+                                                "https://appointmentivacbd.vercel.app/*",
+                                                "https://appointment.ivacbd.com/*",
+                                                "http://localhost/*",
+                                                "http://127.0.0.1/*",
+                                                "file:///*"
+                                            ],
+                                "js":  [
+                                           "content.js"
+                                       ],
+                                "run_at":  "document_idle"
+                            }
+                        ],
+    "action":  {
+                   "default_title":  "Appointment Badshah",
+                   "default_popup":  "popup.html",
+                   "default_icon":  {
+                                        "16":  "icons/icon16.png",
+                                        "32":  "icons/icon32.png",
+                                        "48":  "icons/icon48.png",
+                                        "128":  "icons/icon128.png"
+                                    }
+               },
+    "side_panel":  {
+                       "default_path":  "popup.html"
+                   },
+    "background":  {
+                       "service_worker":  "background.js",
+                       "type":  "module"
+                   },
+    "icons":  {
+                  "16":  "icons/icon16.png",
+                  "32":  "icons/icon32.png",
+                  "48":  "icons/icon48.png",
+                  "128":  "icons/icon128.png"
+              }
+}

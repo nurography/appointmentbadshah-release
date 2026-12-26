@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointment Badshah</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="appShell" class="app-frame is-locked">
+    <!-- TOP HEADER BAR -->
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="4" width="18" height="16" rx="3"/>
+            <path d="M8 12l3 3 5-6"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <div class="brand-name">Appointment Badshah</div>
+          <div class="brand-meta">
+            <span id="tierHeaderTag" class="tier-text">LOCKED</span>
+            <span class="dot-sep">&middot;</span>
+            <span id="versionTag">v26.0.1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="cookieModalBtn" class="hdr-btn cookie-btn" type="button" title="Copy / Paste Session Cookie">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="9" cy="10" r="1" fill="currentColor"/>
+            <circle cx="15" cy="9" r="1" fill="currentColor"/>
+            <circle cx="14" cy="15" r="1" fill="currentColor"/>
+          </svg>
+          <span>COOKIE</span>
+        </button>
+
+        <span id="headerStatusBadge" class="status-badge locked">locked</span>
+
+        <div class="lang-switch">
+          <button id="langEnBtn" class="lang-opt active" type="button">EN</button>
+          <button id="langBnBtn" class="lang-opt" type="button">বাং</button>
+        </div>
+
+        <button id="closeBtn" class="hdr-icon" type="button" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- PROFILE & READINESS STRIP -->
+    <div class="profile-bar">
+      <div class="profile-left">
+        <span class="profile-label" data-i18n="profile">PROFILE</span>
+        <button id="profilePill" class="profile-pill" type="button">Person 1</button>
+        <span id="readinessBadge" class="ready-pill">SETUP</span>
+      </div>
+      <div class="profile-right">
+        <button id="renameProfileBtn" class="hdr-icon" type="button" title="Rename Profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+        </button>
+        <button id="addProfileBtn" class="hdr-icon" type="button" title="Add Profile">+</button>
+      </div>
+    </div>
+
+    <!-- SCROLLABLE CONTENT AREA -->
+    <div class="app-body">
+      <!-- ==================== TAB 1: RUN ==================== -->
+      <main id="tab-run" class="tab-view active">
+        <!-- AUTOMATION LOCKED BANNER -->
+        <section id="lockedBanner" class="locked-banner">
+          <div class="locked-left">
+            <div class="lock-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="4" y="11" width="16" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+            </div>
+            <div>
+              <div id="lockedTitle" class="locked-title">Automation locked</div>
+              <div id="lockedDesc" class="locked-desc">Activate a license key to enable START.</div>
+            </div>
+          </div>
+          <button id="bannerActivateBtn" class="btn-activate-pill" type="button">ACTIVATE</button>
+        </section>
+
+        <!-- IVAC ACCOUNT -->
+        <section class="glass-card">
+          <div class="row-between" style="margin-bottom:6px;">
+            <span class="section-cap" data-i18n="ivacAccount">IVAC ACCOUNT</span>
+            <select id="runSavedIdSelect" class="compact-select">
+              <option value="">-- Load Saved ID --</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" data-i18n="phone">PHONE</label>
+              <div class="input-tools">
+                <input id="ivacMobile" type="text" placeholder="01XXXXXXXXX" />
+                <button id="copyMobileBtn" class="inline-btn" type="button" title="Copy Phone">Cp</button>
+                <button id="toggleMobileEye" class="inline-btn" type="button" title="Show/Hide">Eye</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" data-i18n="password">PASSWORD</label>
+              <div class="input-tools">
+                <input id="ivacPassword" type="password" placeholder="••••••••" />
+                <button id="copyPassBtn" class="inline-btn" type="button" title="Copy Password">Cp</button>
+                <button id="togglePassEye" class="inline-btn" type="button" title="Show/Hide">Eye</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6-BOX OTP STRIP -->
+        <section class="glass-card otp-card">
+          <div class="otp-row">
+            <div class="otp-boxes">
+              <input class="otp-digit lockable" type="text" maxlength="1" inputmode="numeric" />
+              <input class="otp-digit lockable" type="text" maxlength="1" inputmode="numeric" />
+              <input class="otp-digit lockable" type="text" maxlength="1" inputmode="numeric" />
+              <input class="otp-digit lockable" type="text" maxlength="1" inputmode="numeric" />
+              <input class="otp-digit lockable" type="text" maxlength="1" inputmode="numeric" />
+              <input class="otp-digit lockable" type="text" maxlength="1" inputmode="numeric" />
+            </div>
+            <button id="sendOtpBtn" class="btn btn-glass otp-btn lockable" type="button">SEND OTP</button>
+          </div>
+          <div class="otp-note" data-i18n="otpNote">Auto-fills from Phone App or type 6-digit OTP &amp; press Enter.</div>
+        </section>
+
+        <!-- 100% PROGRESS BAR + SCROLLABLE REAL-TIME CMD LOG -->
+        <section class="glass-card step-tracker-card">
+          <div class="row-between" style="margin-bottom:6px;">
+            <div class="row-gap-sm">
+              <strong id="stepCounterLabel" class="step-counter">Progress</strong>
+              <span id="stepPercentLabel" class="step-pct">0%</span>
+            </div>
+            <div class="row-gap-sm">
+              <span id="timerChip" class="timer-pill">15:00</span>
+              <span id="runStateBadge" class="idle-pill">IDLE</span>
+              <button id="clearLogBtn" class="activity-clear-btn" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="progress-rail">
+            <div id="stepProgressFill" class="progress-glow"></div>
+          </div>
+
+          <div id="cmdLogBox" class="cmd-log-box">
+            <div class="cmd-log-line">[--:--:--] Ready — waiting for START.</div>
+          </div>
+        </section>
+
+        <!-- QUICK BGD FILE SELECTOR -->
+        <section class="glass-card">
+          <div class="row-between" style="margin-bottom:6px;">
+            <span class="section-cap" data-i18n="selectBgd">SELECT BGD FILES</span>
+            <span id="runSelectedCount" class="micro-hint">0/0 valid (max 4)</span>
+          </div>
+          <div id="runBgdSlots" class="quick-bgd-list"></div>
+          <div id="runMismatchAlert" class="mismatch-alert hidden"></div>
+        </section>
+      </main>
+
+      <!-- ==================== TAB 2: SETTINGS ==================== -->
+      <main id="tab-settings" class="tab-view">
+        <section class="glass-card">
+          <div class="section-cap neon-cap">BOOKING</div>
+          <div class="grid-2" style="margin-top:6px;">
+            <div>
+              <label class="field-label">MISSION</label>
+              <select id="missionSelect">
+                <option value="Dhaka">Dhaka</option>
+                <option value="Chattogram">Chattogram</option>
+                <option value="Sylhet">Sylhet</option>
+                <option value="Rajshahi">Rajshahi</option>
+                <option value="Khulna">Khulna</option>
+                <option value="Rangpur">Rangpur</option>
+                <option value="Mymensingh">Mymensingh</option>
+                <option value="Barishal">Barishal</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">IVAC CENTER</label>
+              <select id="centerSelect">
+                <option value="DHAKA">IVAC, Dhaka (JFP)</option>
+                <option value="CHATTOGRAM">IVAC, Chattogram</option>
+                <option value="SYLHET">IVAC, Sylhet</option>
+                <option value="RAJSHAHI">IVAC, Rajshahi</option>
+                <option value="KHULNA">IVAC, Khulna</option>
+                <option value="RANGPUR">IVAC, Rangpur</option>
+                <option value="JASHORE">IVAC, Jashore</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="loadCentersBtn" class="btn btn-glass full-btn" type="button" style="margin-top:8px;">
+            LOAD CENTERS FROM MISSION
+          </button>
+
+          <div style="margin-top:10px;">
+            <div class="row-between">
+              <label class="field-label">PREFERRED DATES &mdash; TRIED FIRST (UP TO 4)</label>
+              <span id="prefDateCount" class="micro-hint">0 / 4</span>
+            </div>
+            <div class="row-gap-sm" style="margin-top:4px;">
+              <input id="prefDatePicker" type="date" />
+              <button id="addPrefDateBtn" class="btn btn-neon" type="button" style="flex:0.45;">+ ADD</button>
+            </div>
+            <div id="prefDatesList" class="date-chips"></div>
+          </div>
+        </section>
+
+        <section class="glass-card">
+          <div class="row-between" style="margin-bottom:8px;">
+            <span class="section-cap neon-cap">WEBFILES &mdash; <span id="webfileProfileLabel">Person 1</span></span>
+            <label class="inline-check">
+              <input id="autoDetectToggle" type="checkbox" checked />
+              <span>PDF &rarr; mission/center</span>
+            </label>
+          </div>
+          <div id="settingsWebfilesList" class="webfile-cards"></div>
+          <div id="settingsMismatchAlert" class="mismatch-alert hidden"></div>
+        </section>
+
+        <section class="glass-card">
+          <div class="row-between" style="margin-bottom:8px;">
+            <span class="section-cap neon-cap">AUTOMATION</span>
+            <button id="clearQueueBtn" class="btn btn-glass sm-btn lockable" type="button" style="flex:0 0 auto;">CLEAR QUEUE</button>
+          </div>
+          <div id="automationToggles" class="toggle-list"></div>
+        </section>
+
+        <section class="glass-card">
+          <div class="section-cap neon-cap" style="margin-bottom:6px;">PHONE OTP (PAIRING)</div>
+          <div class="toggle-item" style="border-bottom:none; padding-top:0;">
+            <span>Phone OTP auto-fill</span>
+            <label class="switch">
+              <input id="phoneOtpToggle" class="lockable" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <p class="micro-hint" style="margin:4px 0 8px; line-height:1.4;">
+            Each browser gets its own locked Client Key bound to this device so OTPs never mix between users.
+          </p>
+          <div class="row-gap-sm" style="flex-wrap:wrap;">
+            <span class="field-label" style="margin:0;">CLIENT KEY</span>
+            <span id="clientKeyBadge" class="client-key-pill">--------</span>
+            <button id="copyClientKeyBtn" class="btn btn-glass sm-btn" type="button" style="flex:0 0 auto;" title="Copy Client Key">Copy</button>
+            <button id="regenClientKeyBtn" class="btn btn-neon sm-btn lockable" type="button" style="flex:0 0 auto;" title="Generate New Unique Key">New Key</button>
+          </div>
+        </section>
+
+        <section class="glass-card">
+          <div class="section-cap neon-cap" style="margin-bottom:8px;">REQUEST PACING (ADVANCED)</div>
+          <div class="grid-3">
+            <div><label class="field-label">GAP (SEC)</label><input id="paceGap" class="lockable" type="number" value="20" /></div>
+            <div><label class="field-label">429 WAIT (S)</label><input id="pace429Wait" class="lockable" type="number" value="25" /></div>
+            <div><label class="field-label">MONTHS</label><input id="paceMonths" class="lockable" type="number" value="2" /></div>
+            <div><label class="field-label">MIN GAP (S)</label><input id="paceMinGap" class="lockable" type="number" value="8" /></div>
+            <div><label class="field-label">COOLDOWN 429</label><input id="paceCooldown429" class="lockable" type="number" value="4" /></div>
+            <div><label class="field-label">COOLDOWN (M)</label><input id="paceCooldownMin" class="lockable" type="number" value="3" /></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ==================== TAB 3: SAVED ==================== -->
+      <main id="tab-saved" class="tab-view">
+        <section class="glass-card">
+          <div class="row-between" style="margin-bottom:8px;">
+            <span class="section-cap neon-cap">SAVED IVAC IDs</span>
+            <span id="savedIdsCount" class="micro-hint">0 saved</span>
+          </div>
+          <div class="saved-form">
+            <input id="saveIdTitle" type="text" placeholder="Title / Name (e.g. Farhad, Chota, Rimon)" />
+            <div class="grid-2">
+              <input id="saveIdMobile" type="text" placeholder="IVAC Mobile / Email" />
+              <input id="saveIdPassword" type="password" placeholder="IVAC Password" />
+            </div>
+            <button id="saveIdBtn" class="btn btn-neon full-btn" type="button">+ SAVE IVAC ID</button>
+          </div>
+          <div id="savedIdsList" class="saved-list"></div>
+        </section>
+
+        <section class="glass-card">
+          <div class="row-between" style="margin-bottom:8px;">
+            <span class="section-cap neon-cap">SAVED BGD FILES</span>
+            <span id="savedBgdsCount" class="micro-hint">0 saved</span>
+          </div>
+          <div class="saved-form">
+            <input id="saveBgdTitle" type="text" placeholder="Name / Title (auto-filled from PDF)" />
+            <input id="saveBgdFileInput" type="file" accept=".pdf" />
+            <div id="saveBgdPreview" class="micro-hint hidden"></div>
+            <button id="saveBgdBtn" class="btn btn-neon full-btn" type="button">+ SAVE BGD FILE</button>
+          </div>
+          <div id="savedBgdsList" class="saved-list"></div>
+        </section>
+      </main>
+
+      <!-- ==================== TAB 4: LICENSE ==================== -->
+      <main id="tab-license" class="tab-view">
+        <section class="glass-card">
+          <div class="section-cap neon-cap" style="margin-bottom:8px;">LICENSE ACTIVATION</div>
+
+          <div id="licenseActivateBox" class="license-activate-box">
+            <label class="field-label" for="licenseKeyInput">ENTER 16-CHAR LICENSE KEY</label>
+            <input
+              id="licenseKeyInput"
+              class="key-input"
+              type="text"
+              placeholder="XXXX-XXXX-XXXX-XXXX"
+              maxlength="19"
+              autocomplete="off"
+            />
+            <button id="activateKeyBtn" class="btn btn-neon full-btn" type="button">
+              ACTIVATE &amp; UNLOCK
+            </button>
+            <div id="licenseErrorMsg" class="mismatch-alert hidden"></div>
+          </div>
+
+          <div id="licenseActiveBox" class="license-key-box hidden">
+            <span id="licenseKeyDisplay" class="masked-key">&bull;&bull;&bull;&bull;-&bull;&bull;&bull;&bull;-&bull;&bull;&bull;&bull;-&bull;&bull;&bull;&bull;</span>
+            <div class="row-gap-sm">
+              <button id="toggleKeyVisBtn" class="btn btn-glass sm-btn" type="button">Show</button>
+              <button id="copyKeyBtn" class="btn btn-glass sm-btn" type="button">Copy</button>
+              <button id="removeKeyBtn" class="btn btn-danger sm-btn" type="button">Remove</button>
+            </div>
+          </div>
+
+          <div class="license-grid">
+            <div class="lic-cell"><span>VERSION</span><strong id="licVersion">26.0.1</strong></div>
+            <div class="lic-cell"><span>TIER</span><strong id="licTier">LOCKED</strong></div>
+            <div class="lic-cell"><span>EXPIRY</span><strong id="licExpiry">-</strong></div>
+            <div class="lic-cell"><span>DEVICES</span><strong id="licDevice">-</strong></div>
+          </div>
+
+          <div class="grid-3" style="margin-top:8px;">
+            <button id="reverifyBtn" class="btn btn-glass sm-btn" type="button">Re-verify</button>
+            <button id="checkUpdateBtn" class="btn btn-glass sm-btn" type="button">Update</button>
+            <button id="pingServerBtn" class="btn btn-glass sm-btn" type="button">Ping API</button>
+          </div>
+          <div id="licenseActionMsg" class="micro-hint" style="margin-top:6px;">Server latency: <strong id="licLatency">-</strong></div>
+        </section>
+
+        <section class="glass-card">
+          <div class="row-between" style="margin-bottom:8px;">
+            <span class="section-cap neon-cap">SOUND &amp; ALERT</span>
+            <span id="volumeValue" class="micro-hint">80%</span>
+          </div>
+          <div class="row-gap-sm">
+            <button id="testSoundBtn" class="btn btn-glass" type="button" style="flex:0.6;">Test Sound</button>
+            <input id="volumeSlider" type="range" min="0" max="100" value="80" />
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- STICKY 3-BUTTON ACTION BAR -->
+    <div id="stickyRunControls" class="sticky-controls">
+      <button id="startPauseBtn" class="btn btn-compact btn-start lockable" type="button">
+        &#9654; START
+      </button>
+      <button id="stopBtn" class="btn btn-compact btn-glass lockable" type="button">
+        &#9632; STOP
+      </button>
+      <button id="resetBtn" class="btn btn-compact btn-danger lockable" type="button">
+        &#8635; RESET
+      </button>
+    </div>
+
+    <!-- STICKY BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="run" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span data-i18n="navRun">RUN</span>
+      </button>
+      <button class="nav-btn" data-tab="settings" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
+        </svg>
+        <span data-i18n="navSettings">SETTINGS</span>
+      </button>
+      <button class="nav-btn" data-tab="saved" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+          <polyline points="17 21 17 13 7 13 7 21"/>
+          <polyline points="7 3 7 8 15 8"/>
+        </svg>
+        <span data-i18n="navSaved">SAVED</span>
+      </button>
+      <button class="nav-btn" data-tab="license" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <line x1="7" y1="10" x2="17" y2="10"/>
+          <line x1="7" y1="14" x2="12" y2="14"/>
+        </svg>
+        <span data-i18n="navLicense">LICENSE</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBar" class="toast hidden"></div>
+
+  <!-- PUSH-ONLY UPDATE MODAL -->
+  <div id="updateModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="row-between" style="margin-bottom:8px;">
+        <strong id="updateModalTitle">Update Available</strong>
+        <button id="closeUpdateModalBtn" class="hdr-icon" type="button">x</button>
+      </div>
+      <p id="updateModalNotes" class="modal-desc"></p>
+      <div class="grid-2">
+        <a id="updateDownloadBtn" class="btn btn-neon" target="_blank" rel="noopener">Download Update</a>
+        <button id="dismissUpdateBtn" class="btn btn-glass" type="button">Later</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LICENSED COOKIE / SESSION MODAL -->
+  <div id="cookieModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="row-between" style="margin-bottom:8px;">
+        <strong>IVAC Session Cookie</strong>
+        <button id="closeCookieModalBtn" class="hdr-icon" type="button">x</button>
+      </div>
+      <p class="micro-hint" style="margin:0 0 8px;">
+        Requires active license on both browsers. Copy from logged-in browser and paste into target browser.
+      </p>
+      <div class="row-gap-sm" style="margin-bottom:6px;">
+        <input id="cookieExportOut" type="text" readonly placeholder="Click Copy to generate token" />
+        <button id="copyCookieSessionBtn" class="btn btn-neon sm-btn" type="button" style="flex:0 0 auto;">Copy</button>
+      </div>
+      <div class="row-gap-sm" style="margin-bottom:6px;">
+        <input id="cookieImportIn" type="text" placeholder="Paste AB_COOKIE_V1:... token here" />
+        <button id="pasteCookieSessionBtn" class="btn btn-glass sm-btn" type="button" style="flex:0 0 auto;">Paste</button>
+      </div>
+      <div id="cookieActionMsg" class="micro-hint">Ready.</div>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
